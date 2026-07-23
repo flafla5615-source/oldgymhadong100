@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>OLD GYM 하동점 | 100년 가는 운동의 시작</title>
+<meta name="description" content="하동에서 만나는 프리미엄 피트니스, 올드짐 하동점. 기본을 지키는 트레이닝, 오래 다닐 수 있는 공간. 지금 상담을 신청하세요.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<script src="https://unpkg.com/motion@10.16.4/dist/motion.js"></script>
+
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        ink: '#0B0A08',
+        charcoal: '#161310',
+        stone: '#242019',
+        bronze: '#A9835A',
+        bronzeLight: '#C7A272',
+        ivory: '#F3ECE0',
+        ivoryDim: '#E4D9C7',
+      },
+      fontFamily: {
+        sans: ['Pretendard', 'sans-serif'],
+        display: ['Outfit', 'Pretendard', 'sans-serif'],
+      },
+      transitionTimingFunction: {
+        spring: 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    }
+  }
+}
+</script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body { background: #0B0A08; color: #F3ECE0; font-family: 'Pretendard', sans-serif; overflow-x: hidden; }
+  .keep-all { word-break: keep-all; }
+
+  .kenburns {
+    animation: kenburns 18s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+  }
+  @keyframes kenburns {
+    0%   { transform: scale(1) translate(0, 0); }
+    100% { transform: scale(1.09) translate(-1%, -1.5%); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+  .float-y { animation: floaty 6s cubic-bezier(0.45,0,0.55,1) infinite alternate; }
+  @keyframes floaty { 0% { transform: translateY(0px); } 100% { transform: translateY(-10px); } }
+
+  .bounce-down { animation: bouncedown 1.8s cubic-bezier(0.45,0,0.55,1) infinite alternate; }
+  @keyframes bouncedown { 0% { transform: translateY(0); opacity: .5; } 100% { transform: translateY(8px); opacity: 1; } }
+
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  .glass {
+    background: rgba(22, 19, 16, 0.55);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .btn-pill {
+    transition: transform 0.5s cubic-bezier(0.16,1,0.3,1), background-color 0.4s cubic-bezier(0.16,1,0.3,1);
+  }
+  .btn-pill:active { transform: scale(0.96); }
+
+  .ba-slider-wrap { position: relative; overflow: hidden; }
+  .ba-after { position: absolute; inset: 0; overflow: hidden; }
+  .ba-handle {
+    position: absolute; top: 0; bottom: 0; width: 2px; background: #C7A272;
+    transform: translateX(-1px);
+  }
+  .ba-handle-knob {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    width: 44px; height: 44px; border-radius: 999px; background: #C7A272;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  }
+
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display: none; }
+  details .faq-icon { transition: transform 0.5s cubic-bezier(0.16,1,0.3,1); }
+  details[open] .faq-icon { transform: rotate(45deg); }
+  details[open] .faq-body { grid-template-rows: 1fr; opacity: 1; }
+  .faq-body { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.5s cubic-bezier(0.16,1,0.3,1), opacity 0.4s ease; }
+  .faq-body > div { overflow: hidden; }
+</style>
+</head>
+
+<body class="antialiased">
+
+<!-- ============ FLOATING NAV ============ -->
+<header id="site-nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-500">
+  <div class="mx-3 mt-3 md:mx-6 md:mt-5 glass rounded-full border border-white/10 px-5 py-3 flex items-center justify-between">
+    <a href="#hero" class="flex items-center gap-2">
+      <span class="font-display font-semibold tracking-wide text-ivory text-sm md:text-base">OLD GYM</span>
+      <span class="text-bronze text-[10px] md:text-xs tracking-[0.2em]">HADONG</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-8 text-sm text-ivoryDim">
+      <a href="#space" class="hover:text-ivory transition-colors">공간</a>
+      <a href="#proof" class="hover:text-ivory transition-colors">브랜드 이야기</a>
+      <a href="#program" class="hover:text-ivory transition-colors">프로그램</a>
+      <a href="#footer" class="hover:text-ivory transition-colors">오시는 길</a>
+    </nav>
+    <a href="#invite" class="btn-pill flex items-center gap-2 bg-bronze/90 hover:bg-bronze text-ink text-xs md:text-sm font-medium px-4 py-2 rounded-full">
+      <iconify-icon icon="solar:chat-round-dots-bold" width="16"></iconify-icon>
+      <span class="hidden sm:inline">상담 신청</span>
+    </a>
+  </div>
+</header>
+
+<!-- ============ ① 정면 HERO ============ -->
+<section id="hero" class="relative min-h-[100dvh] flex items-end overflow-hidden">
+  <div class="absolute inset-0">
+    <img src="https://picsum.photos/seed/hadong-jirisan-dawn-fog-seomjin/1600/2100" alt="지리산 능선과 섬진강, 하동의 새벽 안개" class="kenburns w-full h-full object-cover brightness-[0.55]">
+    <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-ink/10"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-ink/60 via-transparent to-transparent"></div>
+  </div>
+
+  <div class="relative z-10 w-full px-6 pb-24 md:pb-28 md:px-16 max-w-5xl">
+    <p class="reveal text-bronzeLight text-xs md:text-sm tracking-[0.3em] mb-5 font-display">OLD GYM — 하동</p>
+    <h1 class="reveal keep-all font-sans font-semibold text-4xl sm:text-5xl md:text-7xl leading-[1.15] md:leading-[1.12] text-ivory mb-6">
+      오래 다닐 수 있는<br>곳을 지었습니다.
+    </h1>
+    <p class="reveal font-display text-bronzeLight/90 text-xs md:text-sm tracking-[0.25em]">OLD SCHOOL. NEW STANDARD.</p>
+  </div>
+
+  <a href="#manifesto" aria-label="아래로 스크롤" class="absolute bottom-8 right-6 md:right-16 z-10 flex flex-col items-center gap-2 text-ivoryDim/70">
+    <span class="text-[10px] tracking-[0.2em] [writing-mode:vertical-rl]">SCROLL</span>
+    <iconify-icon icon="solar:alt-arrow-down-linear" width="18" class="bounce-down"></iconify-icon>
+  </a>
+</section>
+
+<!-- ============ ② 선언 MANIFESTO ============ -->
+<section id="manifesto" class="bg-charcoal py-28 md:py-40 px-6 md:px-16">
+  <div class="max-w-3xl mx-auto text-center">
+    <p class="reveal keep-all font-sans font-medium text-2xl sm:text-3xl md:text-5xl leading-[1.45] text-ivory">
+      우리는 당신을<br>3개월짜리 회원으로<br>만들지 않습니다.
+    </p>
+    <div class="reveal w-10 h-[2px] bg-bronze mx-auto my-8"></div>
+    <p class="reveal text-ivoryDim/80 text-sm md:text-base tracking-wide">그래서, 서두르지 않습니다.</p>
+  </div>
+</section>
+
+<!-- ============ ③ 시선 SPACE ============ -->
+<section id="space" class="bg-ink">
+  <div class="px-6 pt-24 md:pt-32 pb-10 md:px-16">
+    <p class="reveal text-bronze text-xs md:text-sm tracking-[0.25em] mb-3 font-display">THE SPACE</p>
+    <h2 class="reveal keep-all font-sans font-semibold text-3xl md:text-5xl text-ivory max-w-xl leading-snug">말보다, 공간이<br>먼저 증명합니다.</h2>
+  </div>
+
+  <div class="reveal w-full">
+    <img src="https://picsum.photos/seed/oldgym-hadong-fullwidth-floor/1600/1000" loading="lazy" alt="올드짐 하동점 전체 트레이닝 공간" class="w-full h-[60vh] md:h-[85vh] object-cover">
+  </div>
+
+  <!-- 이곳은, 하동입니다 — 위치 스트립 -->
+  <div class="py-14 md:py-20">
+    <p class="reveal keep-all text-ivory/60 text-xs md:text-sm mb-4 px-6 md:px-16 tracking-wide">이곳은, 하동입니다</p>
+    <div class="reveal flex gap-3 overflow-x-auto no-scrollbar px-6 md:px-16 snap-x snap-mandatory">
+      <div class="flex-shrink-0 w-[42vw] md:w-[16vw] snap-start">
+        <img src="https://picsum.photos/seed/hadong-seomjin-river/500/650" loading="lazy" alt="섬진강" class="w-full h-[28vh] md:h-[32vh] object-cover rounded-sm">
+        <p class="text-ivoryDim/60 text-[11px] mt-2 tracking-wide">섬진강</p>
+      </div>
+      <div class="flex-shrink-0 w-[42vw] md:w-[16vw] snap-start">
+        <img src="https://picsum.photos/seed/hadong-jirisan-ridge/500/650" loading="lazy" alt="지리산 능선" class="w-full h-[28vh] md:h-[32vh] object-cover rounded-sm">
+        <p class="text-ivoryDim/60 text-[11px] mt-2 tracking-wide">지리산 능선</p>
+      </div>
+      <div class="flex-shrink-0 w-[42vw] md:w-[16vw] snap-start">
+        <img src="https://picsum.photos/seed/hwagae-cherry-blossom-road/500/650" loading="lazy" alt="화개 십리벚꽃길" class="w-full h-[28vh] md:h-[32vh] object-cover rounded-sm">
+        <p class="text-ivoryDim/60 text-[11px] mt-2 tracking-wide">화개 십리벚꽃길</p>
+      </div>
+      <div class="flex-shrink-0 w-[42vw] md:w-[16vw] snap-start">
+        <img src="https://picsum.photos/seed/hadong-tea-field-hillside/500/650" loading="lazy" alt="하동 차밭" class="w-full h-[28vh] md:h-[32vh] object-cover rounded-sm">
+        <p class="text-ivoryDim/60 text-[11px] mt-2 tracking-wide">차밭</p>
+      </div>
+      <div class="flex-shrink-0 w-[42vw] md:w-[16vw] snap-start">
+        <img src="https://picsum.photos/seed/hadong-eup-town-street/500/650" loading="lazy" alt="하동읍 풍경" class="w-full h-[28vh] md:h-[32vh] object-cover rounded-sm">
+        <p class="text-ivoryDim/60 text-[11px] mt-2 tracking-wide">하동읍</p>
+      </div>
+      <div class="flex-shrink-0 w-[42vw] md:w-[16vw] snap-start">
+        <img src="https://picsum.photos/seed/hadong-sunset-river-field/500/650" loading="lazy" alt="하동 노을" class="w-full h-[28vh] md:h-[32vh] object-cover rounded-sm">
+        <p class="text-ivoryDim/60 text-[11px] mt-2 tracking-wide">노을</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2">
+    <div class="reveal relative h-[42vh] md:h-[55vh]">
+      <img src="https://picsum.photos/seed/oldgym-hadong-front-desk/900/1100" loading="lazy" alt="프론트" class="w-full h-full object-cover">
+      <div class="absolute bottom-0 left-0 p-6 bg-gradient-to-t from-ink/80 to-transparent w-full">
+        <p class="text-ivory text-sm tracking-wide">프론트</p>
+      </div>
+    </div>
+    <div class="reveal relative h-[42vh] md:h-[55vh]">
+      <img src="https://picsum.photos/seed/oldgym-hadong-locker-room/900/1100" loading="lazy" alt="락커룸" class="w-full h-full object-cover">
+      <div class="absolute bottom-0 left-0 p-6 bg-gradient-to-t from-ink/80 to-transparent w-full">
+        <p class="text-ivory text-sm tracking-wide">락커룸</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 mt-1">
+    <div class="reveal relative h-[42vh] md:h-[55vh]">
+      <img src="https://picsum.photos/seed/oldgym-hadong-freeweight/900/1100" loading="lazy" alt="프리웨이트존" class="w-full h-full object-cover">
+      <div class="absolute bottom-0 left-0 p-6 bg-gradient-to-t from-ink/80 to-transparent w-full">
+        <p class="text-ivory text-sm tracking-wide">프리웨이트존</p>
+      </div>
+    </div>
+    <div class="reveal relative h-[42vh] md:h-[55vh]">
+      <img src="https://picsum.photos/seed/oldgym-hadong-machine-zone/900/1100" loading="lazy" alt="머신존" class="w-full h-full object-cover">
+      <div class="absolute bottom-0 left-0 p-6 bg-gradient-to-t from-ink/80 to-transparent w-full">
+        <p class="text-ivory text-sm tracking-wide">머신존</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 mt-1">
+    <div class="reveal relative h-[42vh] md:h-[55vh]">
+      <img src="https://picsum.photos/seed/oldgym-hadong-cardio-zone/900/1100" loading="lazy" alt="유산소존" class="w-full h-full object-cover">
+      <div class="absolute bottom-0 left-0 p-6 bg-gradient-to-t from-ink/80 to-transparent w-full">
+        <p class="text-ivory text-sm tracking-wide">유산소존</p>
+      </div>
+    </div>
+    <div class="reveal relative h-[42vh] md:h-[55vh]">
+      <img src="https://picsum.photos/seed/oldgym-hadong-pt-zone/900/1100" loading="lazy" alt="PT존" class="w-full h-full object-cover">
+      <div class="absolute bottom-0 left-0 p-6 bg-gradient-to-t from-ink/80 to-transparent w-full">
+        <p class="text-ivory text-sm tracking-wide">PT존</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 mt-1">
+    <div class="reveal relative h-[42vh] md:h-[55vh]">
+      <img src="https://picsum.photos/seed/oldgym-hadong-stretch-zone/900/1100" loading="lazy" alt="스트레칭존" class="w-full h-full object-cover">
+      <div class="absolute bottom-0 left-0 p-6 bg-gradient-to-t from-ink/80 to-transparent w-full">
+        <p class="text-ivory text-sm tracking-wide">스트레칭존</p>
+      </div>
+    </div>
+    <div class="reveal relative h-[42vh] md:h-[55vh]">
+      <img src="https://picsum.photos/seed/oldgym-hadong-shower-room/900/1100" loading="lazy" alt="샤워실" class="w-full h-full object-cover">
+      <div class="absolute bottom-0 left-0 p-6 bg-gradient-to-t from-ink/80 to-transparent w-full">
+        <p class="text-ivory text-sm tracking-wide">샤워실</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ④ 근거 PHILOSOPHY ============ -->
+<section id="philosophy" class="bg-ink py-24 md:py-36 px-6 md:px-16">
+  <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-20 items-center">
+    <div class="reveal order-2 md:order-1">
+      <p class="text-bronze text-xs md:text-sm tracking-[0.25em] mb-3 font-display">THE PHILOSOPHY</p>
+      <h2 class="keep-all font-sans font-semibold text-3xl md:text-4xl text-ivory leading-snug mb-6">기본을 지키는 이유</h2>
+      <p class="keep-all text-ivoryDim/85 text-base md:text-lg leading-relaxed mb-8">
+        화려한 유행보다, 정확한 자세와 꾸준한 반복을 믿습니다.
+      </p>
+      <ul class="space-y-4">
+        <li class="flex items-start gap-3">
+          <iconify-icon icon="solar:target-bold-duotone" class="text-bronze mt-0.5" width="22"></iconify-icon>
+          <span class="keep-all text-ivory text-sm md:text-base">정확한 자세를 가장 먼저 봅니다</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <iconify-icon icon="solar:hand-heart-bold-duotone" class="text-bronze mt-0.5" width="22"></iconify-icon>
+          <span class="keep-all text-ivory text-sm md:text-base">처음인 분을 배려하는 코칭</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <iconify-icon icon="solar:hourglass-line-bold-duotone" class="text-bronze mt-0.5" width="22"></iconify-icon>
+          <span class="keep-all text-ivory text-sm md:text-base">무리하지 않는, 지속 가능한 페이스</span>
+        </li>
+      </ul>
+    </div>
+    <div class="reveal order-1 md:order-2">
+      <img src="https://picsum.photos/seed/oldgym-hadong-coaching-form/900/1100" loading="lazy" alt="올드짐 하동점 트레이닝 코칭 장면" class="w-full h-[50vh] md:h-[65vh] object-cover rounded-sm">
+    </div>
+  </div>
+</section>
+
+<!-- ============ ⑤ 브랜드의 증거 (BRAND PROOF) ============ -->
+<section id="proof" class="bg-charcoal">
+
+  <div class="px-6 pt-24 md:pt-32 pb-14 md:px-16 max-w-3xl">
+    <p class="reveal text-bronze text-xs md:text-sm tracking-[0.25em] mb-3 font-display">BRAND PROOF</p>
+    <h2 class="reveal keep-all font-sans font-semibold text-3xl md:text-5xl text-ivory leading-snug mb-5">회원의 후기 대신,<br>공간이 만들어진 과정을 보여드립니다.</h2>
+    <p class="reveal keep-all text-ivoryDim/70 text-sm md:text-base leading-relaxed">말이 아니라, 지어진 시간으로 증명합니다.</p>
+  </div>
+
+  <!-- 5-1 Before / After Slider -->
+  <div class="px-6 md:px-16 pb-20 md:pb-28">
+    <p class="reveal keep-all text-ivory/60 text-xs md:text-sm mb-4 tracking-wide">같은 자리, 다른 시작</p>
+    <div class="reveal ba-slider-wrap rounded-sm w-full h-[45vh] md:h-[70vh] max-w-5xl mx-auto select-none">
+      <img src="https://picsum.photos/seed/oldgym-hadong-before-site/1400/1000" alt="공사 전 현장" class="absolute inset-0 w-full h-full object-cover">
+      <div class="ba-after" id="ba-after" style="width:50%;">
+        <img src="https://picsum.photos/seed/oldgym-hadong-after-finished/1400/1000" alt="시공 완료 후 공간" class="w-full h-full object-cover" style="width: 200%; max-width: none; position:relative;" id="ba-after-img">
+      </div>
+      <div class="ba-handle" id="ba-handle" style="left:50%;">
+        <div class="ba-handle-knob">
+          <iconify-icon icon="solar:round-alt-arrow-left-bold" width="14" style="color:#0B0A08; margin-right:-4px;"></iconify-icon>
+          <iconify-icon icon="solar:round-alt-arrow-right-bold" width="14" style="color:#0B0A08; margin-left:-4px;"></iconify-icon>
+        </div>
+      </div>
+      <input id="ba-range" type="range" min="0" max="100" value="50" class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize">
+      <span class="absolute top-4 left-4 text-[11px] tracking-[0.2em] text-ivory/70 bg-ink/40 px-2 py-1 rounded-full">BEFORE</span>
+      <span class="absolute top-4 right-4 text-[11px] tracking-[0.2em] text-ivory/70 bg-ink/40 px-2 py-1 rounded-full">AFTER</span>
+    </div>
+  </div>
+
+  <!-- 5-2 시공 과정 갤러리: 철거 → 바닥 → 전기 → 도장 → 머신 반입 → 간판 → 완성 → 현재 -->
+  <div class="pb-20 md:pb-28">
+    <p class="reveal keep-all text-ivory/60 text-xs md:text-sm mb-4 px-6 md:px-16 tracking-wide">시공의 기록</p>
+    <div class="reveal flex gap-3 md:gap-4 overflow-x-auto no-scrollbar px-6 md:px-16 snap-x snap-mandatory">
+      <div class="flex-shrink-0 w-[62vw] md:w-[20vw] snap-start">
+        <img src="https://picsum.photos/seed/oldgym-hadong-demolition/600/800" loading="lazy" alt="철거" class="w-full h-[42vh] md:h-[48vh] object-cover rounded-sm">
+        <p class="text-ivoryDim/70 text-xs mt-2 tracking-wide">01 — 철거</p>
+      </div>
+      <div class="flex-shrink-0 w-[62vw] md:w-[20vw] snap-start">
+        <img src="https://picsum.photos/seed/oldgym-hadong-flooring/600/800" loading="lazy" alt="바닥" class="w-full h-[42vh] md:h-[48vh] object-cover rounded-sm">
+        <p class="text-ivoryDim/70 text-xs mt-2 tracking-wide">02 — 바닥</p>
+      </div>
+      <div class="flex-shrink-0 w-[62vw] md:w-[20vw] snap-start">
+        <img src="https://picsum.photos/seed/oldgym-hadong-electrical/600/800" loading="lazy" alt="전기" class="w-full h-[42vh] md:h-[48vh] object-cover rounded-sm">
+        <p class="text-ivoryDim/70 text-xs mt-2 tracking-wide">03 — 전기</p>
+      </div>
+      <div class="flex-shrink-0 w-[62vw] md:w-[20vw] snap-start">
+        <img src="https://picsum.photos/seed/oldgym-hadong-paint-finish/600/800" loading="lazy" alt="도장" class="w-full h-[42vh] md:h-[48vh] object-cover rounded-sm">
+        <p class="text-ivoryDim/70 text-xs mt-2 tracking-wide">04 — 도장</p>
+      </div>
+      <div class="flex-shrink-0 w-[62vw] md:w-[20vw] snap-start">
+        <img src="https://picsum.photos/seed/oldgym-hadong-machine-move-in/600/800" loading="lazy" alt="머신 반입" class="w-full h-[42vh] md:h-[48vh] object-cover rounded-sm">
+        <p class="text-ivoryDim/70 text-xs mt-2 tracking-wide">05 — 머신 반입</p>
+      </div>
+      <div class="flex-shrink-0 w-[62vw] md:w-[20vw] snap-start">
+        <img src="https://picsum.photos/seed/oldgym-hadong-signage/600/800" loading="lazy" alt="간판" class="w-full h-[42vh] md:h-[48vh] object-cover rounded-sm">
+        <p class="text-ivoryDim/70 text-xs mt-2 tracking-wide">06 — 간판</p>
+      </div>
+      <div class="flex-shrink-0 w-[62vw] md:w-[20vw] snap-start">
+        <img src="https://picsum.photos/seed/oldgym-hadong-completed/600/800" loading="lazy" alt="완성" class="w-full h-[42vh] md:h-[48vh] object-cover rounded-sm">
+        <p class="text-ivoryDim/70 text-xs mt-2 tracking-wide">07 — 완성</p>
+      </div>
+      <div class="flex-shrink-0 w-[62vw] md:w-[20vw] snap-start">
+        <img src="https://picsum.photos/seed/oldgym-hadong-now/600/800" loading="lazy" alt="현재" class="w-full h-[42vh] md:h-[48vh] object-cover rounded-sm">
+        <p class="text-ivoryDim/70 text-xs mt-2 tracking-wide">08 — 현재</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5-3 대표가 직접 말하는 영상 -->
+  <div class="px-6 md:px-16 py-16 md:py-24">
+    <div class="reveal max-w-3xl mx-auto">
+      <div class="relative w-full h-[42vh] md:h-[55vh] rounded-sm overflow-hidden group cursor-pointer">
+        <img src="https://picsum.photos/seed/oldgym-hadong-founder-talking/1200/900" loading="lazy" alt="올드짐 하동점 대표가 직접 말하는 영상 썸네일" class="w-full h-full object-cover brightness-75 group-hover:brightness-90 transition-all duration-500">
+        <span class="absolute top-4 right-4 text-[11px] tracking-[0.15em] text-ivory/80 bg-ink/50 px-2 py-1 rounded-full">0:38</span>
+        <div class="absolute inset-0 flex items-center justify-center">
+          <div class="w-16 h-16 md:w-20 md:h-20 rounded-full glass border border-white/20 flex items-center justify-center float-y">
+            <iconify-icon icon="solar:play-bold" width="26" class="text-ivory ml-1"></iconify-icon>
+          </div>
+        </div>
+      </div>
+      <p class="keep-all text-ivory text-lg md:text-xl mt-6 leading-relaxed">
+        "잠깐 유행하는 곳이 아니라,<br>오래 남는 곳을 짓고 싶었습니다."
+      </p>
+      <p class="keep-all text-ivoryDim/60 text-xs mt-3 tracking-wide">— 대표가 직접 말합니다: 왜 하동인지, 왜 오래가는 운동인지, 왜 '100년'인지</p>
+    </div>
+  </div>
+
+  <!-- 5-4 100년 철학 선언 -->
+  <div class="bg-ink py-24 md:py-32 px-6 md:px-16">
+    <div class="reveal max-w-2xl mx-auto text-center">
+      <p class="text-bronze text-xs md:text-sm tracking-[0.25em] mb-6 font-display">A HUNDRED-YEAR GYM</p>
+      <p class="keep-all font-sans font-medium text-2xl md:text-4xl text-ivory leading-[1.5]">
+        트렌드는 계절처럼 바뀌지만,<br>좋은 습관은 세대를 넘어 이어집니다.
+      </p>
+    </div>
+  </div>
+
+  <!-- 5-5 지역 선언 -->
+  <div class="relative py-24 md:py-32 px-6 md:px-16">
+    <div class="absolute inset-0">
+      <img src="https://picsum.photos/seed/hadong-hwagae-tea-field-hillside/1600/900" loading="lazy" alt="화개 하동의 차밭 풍경" class="w-full h-full object-cover brightness-[0.35]">
+    </div>
+    <div class="reveal relative max-w-2xl mx-auto text-center">
+      <iconify-icon icon="solar:leaf-bold-duotone" width="32" class="text-bronzeLight mb-6 inline-block"></iconify-icon>
+      <p class="keep-all font-sans font-semibold text-2xl md:text-4xl text-ivory leading-[1.5]">
+        화개의 차나무가 백 년을 지키듯,<br>올드짐도 하동에 뿌리내리겠습니다.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ⑥ 나의 자리 FOR YOU ============ -->
+<section id="for-you" class="bg-charcoal py-24 md:py-32 px-6 md:px-16">
+  <p class="reveal text-bronze text-xs md:text-sm tracking-[0.25em] mb-3 font-display text-center">WHERE YOU BELONG</p>
+  <h2 class="reveal keep-all font-sans font-semibold text-3xl md:text-4xl text-ivory text-center mb-14 leading-snug">당신의 자리가 있습니다</h2>
+
+  <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+    <div class="reveal bg-stone/60 border border-white/5 rounded-sm p-8 md:p-10 flex flex-col justify-between h-[42vh] md:h-[48vh]">
+      <div>
+        <iconify-icon icon="solar:home-2-bold-duotone" width="30" class="text-bronze mb-5"></iconify-icon>
+        <h3 class="keep-all font-sans font-semibold text-xl md:text-2xl text-ivory mb-3">하동에 사는 당신에게</h3>
+        <p class="keep-all text-ivoryDim/75 text-sm md:text-base leading-relaxed">매일의 루틴이 될 공간입니다.</p>
+      </div>
+      <a href="#invite" class="btn-pill inline-flex items-center gap-2 mt-6 text-ink bg-bronze hover:bg-bronzeLight px-5 py-3 rounded-full text-sm font-medium w-fit">
+        상담 신청하기 <iconify-icon icon="solar:arrow-right-linear" width="16"></iconify-icon>
+      </a>
+    </div>
+
+    <div class="reveal bg-stone/60 border border-white/5 rounded-sm p-8 md:p-10 flex flex-col justify-between h-[42vh] md:h-[48vh]">
+      <div>
+        <iconify-icon icon="solar:suitcase-tag-bold-duotone" width="30" class="text-bronze mb-5"></iconify-icon>
+        <h3 class="keep-all font-sans font-semibold text-xl md:text-2xl text-ivory mb-3">하동을 찾은 당신에게</h3>
+        <p class="keep-all text-ivoryDim/75 text-sm md:text-base leading-relaxed">여행 중에도, 하루만 이용하는 데이패스.</p>
+      </div>
+      <a href="#program" class="btn-pill inline-flex items-center gap-2 mt-6 text-ivory border border-bronze/60 hover:bg-bronze/10 px-5 py-3 rounded-full text-sm font-medium w-fit">
+        데이패스 안내 <iconify-icon icon="solar:arrow-right-linear" width="16"></iconify-icon>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ⑦ 무게 PROGRAM ============ -->
+<section id="program" class="bg-ink py-24 md:py-32 px-6 md:px-16">
+  <p class="reveal text-bronze text-xs md:text-sm tracking-[0.25em] mb-3 font-display">PROGRAM</p>
+  <h2 class="reveal keep-all font-sans font-semibold text-3xl md:text-4xl text-ivory mb-14 leading-snug max-w-xl">구성은 단순하게,<br>안내는 자세하게</h2>
+
+  <div class="max-w-5xl grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
+    <div class="reveal md:col-span-2 bg-charcoal border border-white/5 rounded-sm p-8 md:p-12 flex flex-col justify-between min-h-[38vh]">
+      <div>
+        <iconify-icon icon="solar:dumbbell-large-minimalistic-bold-duotone" width="30" class="text-bronze mb-5"></iconify-icon>
+        <h3 class="keep-all font-sans font-semibold text-xl md:text-2xl text-ivory mb-3">프리웨이트 & 헬스 회원권</h3>
+        <p class="keep-all text-ivoryDim/75 text-sm md:text-base leading-relaxed">전 시설 자유이용, 기본 코칭 포함.</p>
+      </div>
+      <p class="text-ivoryDim/50 text-xs mt-6 tracking-wide">정확한 회원권 구성은 상담을 통해 안내드립니다</p>
+    </div>
+    <div class="reveal bg-charcoal border border-white/5 rounded-sm p-8 md:p-10 flex flex-col justify-between min-h-[38vh]">
+      <div>
+        <iconify-icon icon="solar:medal-ribbons-star-bold-duotone" width="28" class="text-bronze mb-5"></iconify-icon>
+        <h3 class="keep-all font-sans font-semibold text-lg md:text-xl text-ivory mb-3">퍼스널 트레이닝</h3>
+        <p class="keep-all text-ivoryDim/75 text-sm leading-relaxed">1:1 맞춤 코칭.</p>
+      </div>
+    </div>
+    <div class="reveal bg-charcoal border border-white/5 rounded-sm p-8 md:p-10 flex flex-col justify-between min-h-[30vh] md:col-span-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div class="flex items-start gap-4">
+          <iconify-icon icon="solar:clock-circle-bold-duotone" width="28" class="text-bronze mt-1"></iconify-icon>
+          <div>
+            <h3 class="keep-all font-sans font-semibold text-lg md:text-xl text-ivory mb-2">데이패스 (여행객 · 체험)</h3>
+            <p class="keep-all text-ivoryDim/75 text-sm leading-relaxed">하루 단위로, 부담 없이.</p>
+          </div>
+        </div>
+        <a href="#invite" class="btn-pill text-center text-ink bg-bronze hover:bg-bronzeLight px-6 py-3 rounded-full text-sm font-medium w-fit whitespace-nowrap">문의하기</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ⑧ 마지막 의심 FAQ ============ -->
+<section id="faq" class="bg-charcoal py-24 md:py-32 px-6 md:px-16">
+  <p class="reveal text-bronze text-xs md:text-sm tracking-[0.25em] mb-3 font-display">FAQ</p>
+  <h2 class="reveal keep-all font-sans font-semibold text-3xl md:text-4xl text-ivory mb-12 leading-snug">궁금한 점이 있으신가요</h2>
+
+  <div class="max-w-2xl divide-y divide-white/10 border-y border-white/10">
+    <details class="reveal py-6 group">
+      <summary class="flex items-center justify-between gap-4">
+        <span class="keep-all text-ivory text-base md:text-lg">운동을 처음 해봐도 괜찮을까요?</span>
+        <iconify-icon icon="solar:add-circle-linear" width="22" class="faq-icon text-bronze flex-shrink-0"></iconify-icon>
+      </summary>
+      <div class="faq-body"><div class="pt-4 keep-all text-ivoryDim/75 text-sm md:text-base leading-relaxed">
+        물론입니다. 처음 오시는 분을 위한 기본 오리엔테이션과 자세 코칭을 함께 안내해 드립니다.
+      </div></div>
+    </details>
+    <details class="reveal py-6 group">
+      <summary class="flex items-center justify-between gap-4">
+        <span class="keep-all text-ivory text-base md:text-lg">주차는 어떻게 하나요?</span>
+        <iconify-icon icon="solar:add-circle-linear" width="22" class="faq-icon text-bronze flex-shrink-0"></iconify-icon>
+      </summary>
+      <div class="faq-body"><div class="pt-4 keep-all text-ivoryDim/75 text-sm md:text-base leading-relaxed">
+        전용 주차 공간을 이용하실 수 있습니다. 자세한 위치는 오시는 길 안내를 참고해 주세요.
+      </div></div>
+    </details>
+    <details class="reveal py-6 group">
+      <summary class="flex items-center justify-between gap-4">
+        <span class="keep-all text-ivory text-base md:text-lg">락커룸과 샤워시설이 있나요?</span>
+        <iconify-icon icon="solar:add-circle-linear" width="22" class="faq-icon text-bronze flex-shrink-0"></iconify-icon>
+      </summary>
+      <div class="faq-body"><div class="pt-4 keep-all text-ivoryDim/75 text-sm md:text-base leading-relaxed">
+        네, 남녀 개별 락커룸과 샤워시설을 갖추고 있습니다.
+      </div></div>
+    </details>
+    <details class="reveal py-6 group">
+      <summary class="flex items-center justify-between gap-4">
+        <span class="keep-all text-ivory text-base md:text-lg">운영시간이 어떻게 되나요?</span>
+        <iconify-icon icon="solar:add-circle-linear" width="22" class="faq-icon text-bronze flex-shrink-0"></iconify-icon>
+      </summary>
+      <div class="faq-body"><div class="pt-4 keep-all text-ivoryDim/75 text-sm md:text-base leading-relaxed">
+        평일과 주말 운영시간이 다를 수 있습니다. 정확한 시간은 오시는 길 섹션과 전화 문의로 안내해 드립니다.
+      </div></div>
+    </details>
+    <details class="reveal py-6 group">
+      <summary class="flex items-center justify-between gap-4">
+        <span class="keep-all text-ivory text-base md:text-lg">여행 중에도 하루만 이용할 수 있나요?</span>
+        <iconify-icon icon="solar:add-circle-linear" width="22" class="faq-icon text-bronze flex-shrink-0"></iconify-icon>
+      </summary>
+      <div class="faq-body"><div class="pt-4 keep-all text-ivoryDim/75 text-sm md:text-base leading-relaxed">
+        가능합니다. 데이패스로 부담 없이 이용하실 수 있습니다.
+      </div></div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ ⑨ 초대 FINAL CTA ============ -->
+<section id="invite" class="relative min-h-[85vh] flex items-center overflow-hidden">
+  <div class="absolute inset-0">
+    <img src="https://picsum.photos/seed/hadong-seomjin-sunset-riverfield/1600/1200" alt="하동 섬진강의 노을" class="kenburns w-full h-full object-cover brightness-[0.4]">
+    <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-ink/10"></div>
+  </div>
+  <div class="reveal relative z-10 w-full px-6 md:px-16 py-24 text-center max-w-2xl mx-auto">
+    <h2 class="keep-all font-sans font-semibold text-3xl md:text-5xl text-ivory leading-[1.4] mb-6">등록을 서두르지<br>않으셔도 됩니다.</h2>
+    <p class="keep-all text-ivoryDim/75 text-sm md:text-base mb-10">궁금한 점부터, 편하게 물어보세요.</p>
+    <div class="flex flex-col sm:flex-row gap-3 justify-center">
+      <a href="tel:055-000-0000" class="btn-pill flex items-center justify-center gap-2 bg-bronze hover:bg-bronzeLight text-ink px-7 py-4 rounded-full text-sm md:text-base font-medium">
+        <iconify-icon icon="solar:phone-bold" width="18"></iconify-icon> 전화 상담
+      </a>
+      <a href="#footer" class="btn-pill flex items-center justify-center gap-2 border border-ivory/30 hover:bg-white/10 text-ivory px-7 py-4 rounded-full text-sm md:text-base font-medium">
+        <iconify-icon icon="solar:chat-round-dots-bold" width="18"></iconify-icon> 카카오 상담
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ⑩ 뿌리 FOOTER ============ -->
+<footer id="footer" class="bg-charcoal pt-20 pb-32 md:pb-20 px-6 md:px-16">
+  <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16">
+    <div class="reveal">
+      <p class="font-display font-semibold text-ivory text-lg mb-1">OLD GYM <span class="text-bronze">하동</span></p>
+      <p class="text-ivoryDim/60 text-xs tracking-[0.2em] mb-8 font-display">OLD SCHOOL. NEW STANDARD.</p>
+
+      <ul class="space-y-4 text-sm text-ivoryDim/80">
+        <li class="flex items-start gap-3">
+          <iconify-icon icon="solar:map-point-bold-duotone" width="20" class="text-bronze mt-0.5"></iconify-icon>
+          <span class="keep-all">경남 하동군 하동읍 (상세 주소 안내 예정)</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <iconify-icon icon="solar:clock-circle-bold-duotone" width="20" class="text-bronze mt-0.5"></iconify-icon>
+          <span>평일 06:00 – 23:00 · 주말 08:00 – 20:00 (오픈 후 확정)</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <iconify-icon icon="solar:phone-bold-duotone" width="20" class="text-bronze mt-0.5"></iconify-icon>
+          <a href="tel:055-000-0000" class="hover:text-ivory transition-colors">055-000-0000</a>
+        </li>
+      </ul>
+
+      <div class="flex gap-4 mt-8">
+        <a href="#" aria-label="인스타그램" class="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center hover:bg-white/10 transition-colors">
+          <iconify-icon icon="solar:global-bold" width="18" class="text-ivoryDim"></iconify-icon>
+        </a>
+        <a href="#" aria-label="카카오톡 채널" class="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center hover:bg-white/10 transition-colors">
+          <iconify-icon icon="solar:chat-round-dots-bold" width="18" class="text-ivoryDim"></iconify-icon>
+        </a>
+      </div>
+    </div>
+
+    <div class="reveal rounded-sm overflow-hidden h-[35vh] md:h-auto relative bg-stone/60 border border-white/5 flex items-center justify-center">
+      <div class="text-center">
+        <iconify-icon icon="solar:map-point-bold-duotone" width="30" class="text-bronze mb-3 inline-block"></iconify-icon>
+        <p class="text-ivoryDim/60 text-xs keep-all">실제 오픈 시 지도(카카오맵/네이버맵)가<br>이 자리에 임베드됩니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto mt-16 pt-8 border-t border-white/10 text-ivoryDim/40 text-xs">
+    © OLD GYM HADONG. All rights reserved.
+  </div>
+</footer>
+
+<!-- ============ PERSISTENT MOBILE CTA BAR ============ -->
+<div class="fixed bottom-0 inset-x-0 z-50 md:hidden glass border-t border-white/10 px-4 py-3 flex items-center justify-around" style="padding-bottom: max(0.75rem, env(safe-area-inset-bottom));">
+  <a href="tel:055-000-0000" class="flex flex-col items-center gap-1 text-ivoryDim">
+    <iconify-icon icon="solar:phone-bold" width="20" class="text-bronze"></iconify-icon>
+    <span class="text-[10px]">전화</span>
+  </a>
+  <a href="#invite" class="flex flex-col items-center gap-1 -mt-6 bg-bronze text-ink rounded-full w-14 h-14 justify-center shadow-lg shadow-black/40">
+    <iconify-icon icon="solar:chat-round-dots-bold" width="22"></iconify-icon>
+    <span class="text-[9px] font-medium">상담</span>
+  </a>
+  <a href="#footer" class="flex flex-col items-center gap-1 text-ivoryDim">
+    <iconify-icon icon="solar:map-point-bold" width="20" class="text-bronze"></iconify-icon>
+    <span class="text-[10px]">위치</span>
+  </a>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ExerciseGym",
+  "name": "올드짐 하동점",
+  "alternateName": "OLD GYM HADONG",
+  "description": "하동에서 만나는 프리미엄 피트니스. 기본을 지키는 트레이닝과 오래 다닐 수 있는 공간을 제공합니다.",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "하동군",
+    "addressRegion": "경상남도",
+    "addressCountry": "KR"
+  },
+  "telephone": "055-000-0000",
+  "priceRange": "$$"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "운동을 처음 해봐도 괜찮을까요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "물론입니다. 처음 오시는 분을 위한 기본 오리엔테이션과 자세 코칭을 함께 안내해 드립니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "주차는 어떻게 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "전용 주차 공간을 이용하실 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "락커룸과 샤워시설이 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네, 남녀 개별 락커룸과 샤워시설을 갖추고 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "하동 여행 중에도 하루만 이용할 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "가능합니다. 데이패스로 부담 없이 이용하실 수 있습니다." }
+    }
+  ]
+}
+</script>
+
+<script>
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('is-visible'), (i % 4) * 90);
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+  revealEls.forEach(el => io.observe(el));
+
+  // Before/After slider
+  const baRange = document.getElementById('ba-range');
+  const baAfter = document.getElementById('ba-after');
+  const baHandle = document.getElementById('ba-handle');
+  if (baRange) {
+    baRange.addEventListener('input', (e) => {
+      const val = e.target.value;
+      baAfter.style.width = val + '%';
+      baHandle.style.left = val + '%';
+    });
+  }
+
+  // Nav background on scroll
+  const nav = document.getElementById('site-nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 40) {
+      nav.classList.add('shadow-lg', 'shadow-black/20');
+    } else {
+      nav.classList.remove('shadow-lg', 'shadow-black/20');
+    }
+  });
+
+  // Motion One micro-interaction on primary CTAs (fallback-safe)
+  try {
+    if (window.Motion && window.Motion.animate) {
+      document.querySelectorAll('.btn-pill').forEach((btn) => {
+        btn.addEventListener('mouseenter', () => {
+          window.Motion.animate(btn, { scale: 1.04 }, { duration: 0.4, easing: [0.16, 1, 0.3, 1] });
+        });
+        btn.addEventListener('mouseleave', () => {
+          window.Motion.animate(btn, { scale: 1 }, { duration: 0.4, easing: [0.16, 1, 0.3, 1] });
+        });
+      });
+    }
+  } catch (e) { /* Motion One unavailable, CSS transitions still cover the interaction */ }
+</script>
+
+</body>
+</html>
