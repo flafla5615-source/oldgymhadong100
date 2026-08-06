@@ -52,8 +52,15 @@ tailwind.config = {
   }
   .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
-  .bounce-down { animation: bouncedown 1.8s cubic-bezier(0.45,0,0.55,1) infinite alternate; }
-  @keyframes bouncedown { 0% { transform: translateY(0); opacity: .5; } 100% { transform: translateY(8px); opacity: 1; } }
+  .bounce-down { animation: bouncedown 1.4s cubic-bezier(0.45,0,0.55,1) infinite alternate; }
+  @keyframes bouncedown { 0% { transform: translateY(0); opacity: .55; } 100% { transform: translateY(10px); opacity: 1; } }
+
+  .scroll-pulse {
+    position: absolute; inset: -14px; border-radius: 999px;
+    background: radial-gradient(circle, rgba(169,131,90,0.4), transparent 70%);
+    animation: scrollpulse 1.8s cubic-bezier(0.45,0,0.55,1) infinite;
+  }
+  @keyframes scrollpulse { 0% { transform: scale(0.75); opacity: 0.7; } 100% { transform: scale(1.6); opacity: 0; } }
 
   .float-y { animation: floaty 6s cubic-bezier(0.45,0,0.55,1) infinite alternate; }
   @keyframes floaty { 0% { transform: translateY(0px); } 100% { transform: translateY(-10px); } }
@@ -67,17 +74,40 @@ tailwind.config = {
     -webkit-backdrop-filter: blur(14px);
   }
 
+  /* Primary CTA — bronze gradient, brightens + lifts on hover */
+  .btn-gradient {
+    background: linear-gradient(135deg, #C7A272, #A9835A);
+    box-shadow: 0 4px 16px rgba(169,131,90,0.28);
+    transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), box-shadow 0.4s cubic-bezier(0.16,1,0.3,1), filter 0.4s cubic-bezier(0.16,1,0.3,1);
+  }
+  .btn-gradient:hover { filter: brightness(1.12); box-shadow: 0 10px 30px rgba(169,131,90,0.45); transform: translateY(-2px); }
+  .btn-gradient:active { transform: translateY(0) scale(0.97); }
+
+  .btn-outline {
+    border: 1.5px solid rgba(169,131,90,0.55);
+    transition: background-color 0.4s cubic-bezier(0.16,1,0.3,1), border-color 0.4s cubic-bezier(0.16,1,0.3,1), transform 0.4s cubic-bezier(0.16,1,0.3,1);
+  }
+  .btn-outline:hover { background: rgba(169,131,90,0.12); border-color: rgba(199,162,114,0.9); transform: translateY(-2px); }
+  .btn-outline:active { transform: translateY(0) scale(0.97); }
+
   .btn-pill {
     transition: transform 0.5s cubic-bezier(0.16,1,0.3,1), background-color 0.4s cubic-bezier(0.16,1,0.3,1);
   }
   .btn-pill:active { transform: scale(0.96); }
 
-  .soft-cta {
-    display: inline-flex; align-items: center; gap: 0.4rem;
-    color: #A9835A; font-size: 0.875rem; letter-spacing: 0.02em;
-    transition: color 0.4s cubic-bezier(0.16,1,0.3,1), gap 0.4s cubic-bezier(0.16,1,0.3,1);
+  /* Floating persistent CTA stack (bottom-right) */
+  #float-cta {
+    opacity: 0; pointer-events: none; transform: translateY(12px);
+    transition: opacity 0.5s cubic-bezier(0.16,1,0.3,1), transform 0.5s cubic-bezier(0.16,1,0.3,1);
   }
-  .soft-cta:hover { color: #C7A272; gap: 0.6rem; }
+  #float-cta.is-shown { opacity: 1; pointer-events: auto; transform: translateY(0); }
+
+  .mini-cta-btn {
+    background: linear-gradient(135deg, #C7A272, #A9835A);
+    box-shadow: 0 6px 20px rgba(169,131,90,0.35);
+    transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), box-shadow 0.4s cubic-bezier(0.16,1,0.3,1), filter 0.4s cubic-bezier(0.16,1,0.3,1);
+  }
+  .mini-cta-btn:hover { filter: brightness(1.12); box-shadow: 0 10px 28px rgba(169,131,90,0.5); transform: translateY(-2px); }
 
   /* Placeholder frame — stands in for real photo/video assets not yet available */
   .ph-box {
@@ -117,9 +147,10 @@ tailwind.config = {
       <a href="#program" class="hover:text-ivory transition-colors">프로그램</a>
       <a href="#footer" class="hover:text-ivory transition-colors">오시는 길</a>
     </nav>
-    <a href="#invite" class="btn-pill flex items-center gap-2 bg-bronze/90 hover:bg-bronze text-ink text-xs md:text-sm font-medium px-4 py-2 rounded-full">
-      <iconify-icon icon="solar:chat-round-dots-bold" width="16"></iconify-icon>
-      <span class="hidden sm:inline">상담 신청</span>
+    <a href="#hero" class="btn-gradient flex items-center gap-2 text-ink text-xs md:text-sm font-semibold px-4 py-2 rounded-full">
+      <iconify-icon icon="solar:gift-bold" width="16"></iconify-icon>
+      <span class="hidden sm:inline">오픈 혜택 받기</span>
+      <span class="sm:hidden">혜택 받기</span>
     </a>
   </div>
 </header>
@@ -132,22 +163,42 @@ tailwind.config = {
       <p class="ph-label keep-all">[하동 올드짐 외관]<span class="ph-sub">공사 전 실제 사진</span></p>
     </div>
   </div>
-  <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-ink/20 pointer-events-none"></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-ink/20 pointer-events-none"></div>
 
-  <div class="relative z-10 w-full px-6 pb-24 md:pb-28 md:px-16 max-w-5xl">
-    <div class="reveal flex items-center gap-3 mb-5">
-      <p class="text-bronzeLight text-xs md:text-sm tracking-[0.3em] font-display">OLD GYM — 하동</p>
-      <span class="text-bronze text-[10px] tracking-[0.15em] border border-bronze/40 rounded-full px-2 py-0.5">8월 10일 오픈</span>
-    </div>
-    <h1 class="reveal keep-all font-sans font-semibold text-4xl sm:text-5xl md:text-7xl leading-[1.15] md:leading-[1.12] text-ivory mb-6">
+  <div class="relative z-10 w-full px-6 pb-20 md:pb-28 md:px-16 max-w-5xl">
+    <p class="reveal text-bronzeLight text-xs md:text-sm tracking-[0.3em] mb-3 font-display">OLD GYM — 하동</p>
+
+    <h1 class="reveal keep-all font-sans font-semibold text-3xl sm:text-5xl md:text-7xl leading-[1.18] md:leading-[1.12] text-ivory mb-3 md:mb-6">
       오래 다닐 수 있는<br>곳을 지었습니다.
     </h1>
-    <p class="reveal font-display text-bronzeLight/90 text-xs md:text-sm tracking-[0.25em]">OLD SCHOOL. NEW STANDARD.</p>
+    <p class="reveal font-display text-bronzeLight/90 text-[11px] md:text-sm tracking-[0.25em] mb-4 md:mb-8">OLD SCHOOL. NEW STANDARD.</p>
+
+    <!-- 프리세일 요약 -->
+    <div class="reveal flex flex-wrap items-center gap-x-2.5 gap-y-1 mb-4 md:mb-6">
+      <span class="text-ivory text-xs md:text-sm font-semibold tracking-wide">8월 10일 GRAND OPEN</span>
+      <span class="text-ivoryDim/40">·</span>
+      <span class="text-ivoryDim/80 text-xs md:text-sm">프리세일 진행중</span>
+      <span class="text-ivoryDim/40">·</span>
+      <span class="text-ivoryDim/80 text-xs md:text-sm">월 2만원대~</span>
+    </div>
+
+    <!-- Hero CTA -->
+    <div class="reveal grid grid-cols-2 gap-2.5 md:gap-3 max-w-md">
+      <a href="#footer" class="btn-gradient flex items-center justify-center gap-1.5 md:gap-2 text-ink px-3 md:px-6 py-3.5 md:py-4 rounded-full text-xs md:text-base font-semibold">
+        <iconify-icon icon="solar:chat-round-dots-bold" width="18"></iconify-icon> 카카오 상담
+      </a>
+      <a href="tel:055-000-0000" class="btn-outline flex items-center justify-center gap-1.5 md:gap-2 text-ivory px-3 md:px-6 py-3.5 md:py-4 rounded-full text-xs md:text-base font-semibold">
+        <iconify-icon icon="solar:phone-bold" width="18"></iconify-icon> 전화 문의
+      </a>
+    </div>
   </div>
 
-  <a href="#presale" aria-label="아래로 스크롤" class="absolute bottom-8 right-6 md:right-16 z-10 flex flex-col items-center gap-2 text-ivoryDim/70">
+  <a href="#presale" aria-label="아래로 스크롤" class="absolute bottom-5 right-6 md:right-16 z-10 flex flex-col items-center gap-2 text-ivoryDim/80">
     <span class="text-[10px] tracking-[0.2em] [writing-mode:vertical-rl]">SCROLL</span>
-    <iconify-icon icon="solar:alt-arrow-down-linear" width="18" class="bounce-down"></iconify-icon>
+    <span class="relative flex items-center justify-center">
+      <span class="scroll-pulse"></span>
+      <iconify-icon icon="solar:alt-arrow-down-linear" width="20" class="bounce-down relative"></iconify-icon>
+    </span>
   </a>
 </section>
 
@@ -178,10 +229,10 @@ tailwind.config = {
     <p class="reveal keep-all text-ivoryDim/70 text-sm md:text-base mb-8">정확한 금액과 혜택은 상담을 통해 안내드립니다.</p>
 
     <div class="reveal flex flex-col sm:flex-row gap-3 justify-center">
-      <a href="tel:055-000-0000" class="btn-pill flex items-center justify-center gap-2 bg-bronze hover:bg-bronzeLight text-ink px-7 py-4 rounded-full text-sm md:text-base font-medium">
-        <iconify-icon icon="solar:phone-bold" width="18"></iconify-icon> 프리세일 상담 신청
+      <a href="tel:055-000-0000" class="btn-gradient flex items-center justify-center gap-2 text-ink px-7 py-4 rounded-full text-sm md:text-base font-semibold">
+        <iconify-icon icon="solar:phone-bold" width="18"></iconify-icon> 프리세일 신청
       </a>
-      <a href="#footer" class="btn-pill flex items-center justify-center gap-2 border border-ivory/30 hover:bg-white/10 text-ivory px-7 py-4 rounded-full text-sm md:text-base font-medium">
+      <a href="#footer" class="btn-outline flex items-center justify-center gap-2 text-ivory px-7 py-4 rounded-full text-sm md:text-base font-semibold">
         <iconify-icon icon="solar:chat-round-dots-bold" width="18"></iconify-icon> 카카오 상담
       </a>
     </div>
@@ -224,8 +275,12 @@ tailwind.config = {
 
     <p class="reveal keep-all text-ivoryDim/60 text-xs md:text-sm text-center mt-8">여러 지점을 운영하며 쌓아온 방식 그대로, 하동에도 짓고 있습니다.</p>
 
-    <div class="reveal text-center mt-10">
-      <a href="tel:055-000-0000" class="soft-cta">상담 신청하기 <iconify-icon icon="solar:arrow-right-linear" width="16"></iconify-icon></a>
+    <!-- 미니 CTA -->
+    <div class="reveal text-center mt-14">
+      <p class="keep-all text-ivory text-base md:text-lg mb-4">프리세일 혜택을 확인하세요.</p>
+      <a href="tel:055-000-0000" class="mini-cta-btn inline-flex items-center gap-2 text-ink px-6 py-3.5 rounded-full text-sm font-semibold">
+        <iconify-icon icon="solar:gift-bold" width="16"></iconify-icon> 혜택 보기
+      </a>
     </div>
   </div>
 </section>
@@ -318,8 +373,12 @@ tailwind.config = {
     </div>
   </div>
 
-  <div class="reveal text-center py-14 md:py-16">
-    <a href="tel:055-000-0000" class="soft-cta">상담 신청하기 <iconify-icon icon="solar:arrow-right-linear" width="16"></iconify-icon></a>
+  <!-- 미니 CTA -->
+  <div class="reveal text-center py-16 md:py-20">
+    <p class="keep-all text-ivory text-base md:text-lg mb-4">이 공간이 궁금하시다면.</p>
+    <a href="tel:055-000-0000" class="mini-cta-btn inline-flex items-center gap-2 text-ink px-6 py-3.5 rounded-full text-sm font-semibold">
+      <iconify-icon icon="solar:chat-round-dots-bold" width="16"></iconify-icon> 상담하기
+    </a>
   </div>
 </section>
 
@@ -410,8 +469,12 @@ tailwind.config = {
     </div>
   </div>
 
+  <!-- 미니 CTA -->
   <div class="reveal text-center pb-20 md:pb-24">
-    <a href="tel:055-000-0000" class="soft-cta">상담 신청하기 <iconify-icon icon="solar:arrow-right-linear" width="16"></iconify-icon></a>
+    <p class="keep-all text-ivory text-base md:text-lg mb-4">오픈 전에 자리 확보하기.</p>
+    <a href="tel:055-000-0000" class="mini-cta-btn inline-flex items-center gap-2 text-ink px-6 py-3.5 rounded-full text-sm font-semibold">
+      <iconify-icon icon="solar:flag-bold" width="16"></iconify-icon> 상담 신청
+    </a>
   </div>
 </section>
 
@@ -481,8 +544,12 @@ tailwind.config = {
       </p>
     </div>
 
+    <!-- 미니 CTA -->
     <div class="reveal text-center mt-14">
-      <a href="tel:055-000-0000" class="soft-cta">상담 신청하기 <iconify-icon icon="solar:arrow-right-linear" width="16"></iconify-icon></a>
+      <p class="keep-all text-ivory text-base md:text-lg mb-4">자리 먼저 확보하고 싶다면.</p>
+      <a href="tel:055-000-0000" class="mini-cta-btn inline-flex items-center gap-2 text-ink px-6 py-3.5 rounded-full text-sm font-semibold">
+        <iconify-icon icon="solar:phone-bold" width="16"></iconify-icon> 지금 문의하기
+      </a>
     </div>
   </div>
 </section>
@@ -518,7 +585,7 @@ tailwind.config = {
             <p class="keep-all text-ivoryDim/75 text-sm leading-relaxed">하루 단위로, 부담 없이.</p>
           </div>
         </div>
-        <a href="tel:055-000-0000" class="btn-pill text-center text-ink bg-bronze hover:bg-bronzeLight px-6 py-3 rounded-full text-sm font-medium w-fit whitespace-nowrap">문의하기</a>
+        <a href="tel:055-000-0000" class="btn-gradient text-center text-ink px-6 py-3 rounded-full text-sm font-semibold w-fit whitespace-nowrap">카카오 문의하기</a>
       </div>
     </div>
   </div>
@@ -576,20 +643,27 @@ tailwind.config = {
       </div></div>
     </details>
   </div>
+
+  <!-- 미니 CTA -->
+  <div class="reveal text-center mt-16">
+    <a href="tel:055-000-0000" class="mini-cta-btn inline-flex items-center gap-2 text-ink px-6 py-3.5 rounded-full text-sm font-semibold">
+      <iconify-icon icon="solar:chat-round-dots-bold" width="16"></iconify-icon> 더 궁금하면 카카오 문의하기
+    </a>
+  </div>
 </section>
 
 <!-- ============ 9. 상담 신청 FINAL CTA ============ -->
 <section id="invite" class="relative min-h-[70vh] flex items-center overflow-hidden bg-ink">
-  <div class="absolute inset-0" style="background: radial-gradient(60% 60% at 80% 30%, rgba(169,131,90,0.16), transparent 70%);"></div>
+  <div class="absolute inset-0" style="background: radial-gradient(60% 60% at 80% 30%, rgba(169,131,90,0.18), transparent 70%);"></div>
   <div class="reveal relative z-10 w-full px-6 md:px-16 py-24 text-center max-w-2xl mx-auto">
     <p class="text-bronze text-xs md:text-sm tracking-[0.25em] mb-5 font-display">8월 10일 오픈 · 프리세일 진행 중</p>
-    <h2 class="keep-all font-sans font-semibold text-3xl md:text-5xl text-ivory leading-[1.4] mb-6">지금, 상담 신청하세요.</h2>
+    <h2 class="keep-all font-sans font-semibold text-3xl md:text-5xl text-ivory leading-[1.4] mb-6">지금, 자리를<br>먼저 확보하세요.</h2>
     <p class="keep-all text-ivoryDim/75 text-sm md:text-base mb-10">등록을 서두르지 않으셔도 됩니다. 궁금한 점부터 편하게 물어보세요.</p>
     <div class="flex flex-col sm:flex-row gap-3 justify-center">
-      <a href="tel:055-000-0000" class="btn-pill flex items-center justify-center gap-2 bg-bronze hover:bg-bronzeLight text-ink px-7 py-4 rounded-full text-sm md:text-base font-medium">
-        <iconify-icon icon="solar:phone-bold" width="18"></iconify-icon> 전화 상담
+      <a href="tel:055-000-0000" class="btn-gradient flex items-center justify-center gap-2 text-ink px-7 py-4 rounded-full text-sm md:text-base font-semibold">
+        <iconify-icon icon="solar:phone-bold" width="18"></iconify-icon> 전화 문의
       </a>
-      <a href="#footer" class="btn-pill flex items-center justify-center gap-2 border border-ivory/30 hover:bg-white/10 text-ivory px-7 py-4 rounded-full text-sm md:text-base font-medium">
+      <a href="#footer" class="btn-outline flex items-center justify-center gap-2 text-ivory px-7 py-4 rounded-full text-sm md:text-base font-semibold">
         <iconify-icon icon="solar:chat-round-dots-bold" width="18"></iconify-icon> 카카오 상담
       </a>
     </div>
@@ -641,19 +715,13 @@ tailwind.config = {
   </div>
 </footer>
 
-<!-- ============ PERSISTENT MOBILE CTA BAR ============ -->
-<div class="fixed bottom-0 inset-x-0 z-50 md:hidden glass border-t border-white/10 px-4 py-3 flex items-center justify-around" style="padding-bottom: max(0.75rem, env(safe-area-inset-bottom));">
-  <a href="tel:055-000-0000" class="flex flex-col items-center gap-1 text-ivoryDim">
-    <iconify-icon icon="solar:phone-bold" width="20" class="text-bronze"></iconify-icon>
-    <span class="text-[10px]">전화</span>
+<!-- ============ FLOATING PERSISTENT CTA (bottom-right, appears after Hero) ============ -->
+<div id="float-cta" class="fixed bottom-5 right-4 md:right-6 z-50 flex flex-col gap-2.5 items-end" style="margin-bottom: env(safe-area-inset-bottom);">
+  <a href="#footer" class="mini-cta-btn flex items-center gap-2 text-ink pl-4 pr-5 py-3 rounded-full text-xs md:text-sm font-semibold">
+    <iconify-icon icon="solar:chat-round-dots-bold" width="18"></iconify-icon> 카카오 상담
   </a>
-  <a href="#invite" class="flex flex-col items-center gap-1 -mt-6 bg-bronze text-ink rounded-full w-14 h-14 justify-center shadow-lg shadow-black/40">
-    <iconify-icon icon="solar:chat-round-dots-bold" width="22"></iconify-icon>
-    <span class="text-[9px] font-medium">상담</span>
-  </a>
-  <a href="#footer" class="flex flex-col items-center gap-1 text-ivoryDim">
-    <iconify-icon icon="solar:map-point-bold" width="20" class="text-bronze"></iconify-icon>
-    <span class="text-[10px]">위치</span>
+  <a href="tel:055-000-0000" class="flex items-center gap-2 glass border border-white/15 text-ivory pl-4 pr-5 py-3 rounded-full text-xs md:text-sm font-semibold hover:bg-white/10 transition-colors">
+    <iconify-icon icon="solar:phone-bold" width="18" class="text-bronze"></iconify-icon> 전화 문의
   </a>
 </div>
 
@@ -731,12 +799,22 @@ tailwind.config = {
     }
   });
 
+  // Floating CTA appears once Hero (which has its own big CTAs) scrolls out of view
+  const floatCta = document.getElementById('float-cta');
+  const heroEl = document.getElementById('hero');
+  const heroWatcher = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      floatCta.classList.toggle('is-shown', !entry.isIntersecting);
+    });
+  }, { threshold: 0 });
+  heroWatcher.observe(heroEl);
+
   // Motion One micro-interaction on primary CTAs (fallback-safe)
   try {
     if (window.Motion && window.Motion.animate) {
-      document.querySelectorAll('.btn-pill').forEach((btn) => {
+      document.querySelectorAll('.btn-gradient, .btn-outline, .mini-cta-btn').forEach((btn) => {
         btn.addEventListener('mouseenter', () => {
-          window.Motion.animate(btn, { scale: 1.04 }, { duration: 0.4, easing: [0.16, 1, 0.3, 1] });
+          window.Motion.animate(btn, { scale: 1.03 }, { duration: 0.4, easing: [0.16, 1, 0.3, 1] });
         });
         btn.addEventListener('mouseleave', () => {
           window.Motion.animate(btn, { scale: 1 }, { duration: 0.4, easing: [0.16, 1, 0.3, 1] });
