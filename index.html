@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>OLD GYM 하동점 | 100년 가는 운동의 시작</title>
-<meta name="description" content="하동에서 오픈을 준비 중인 올드짐 하동점. 기본을 지키는 트레이닝, 오래 다닐 수 있는 공간. 지금 상담을 신청하세요.">
+<meta name="description" content="올드짐 하동점, 8월 10일 오픈. 프리세일 월 2만원대, 지금 상담 신청하세요.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,6 +72,13 @@ tailwind.config = {
   }
   .btn-pill:active { transform: scale(0.96); }
 
+  .soft-cta {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    color: #A9835A; font-size: 0.875rem; letter-spacing: 0.02em;
+    transition: color 0.4s cubic-bezier(0.16,1,0.3,1), gap 0.4s cubic-bezier(0.16,1,0.3,1);
+  }
+  .soft-cta:hover { color: #C7A272; gap: 0.6rem; }
+
   /* Placeholder frame — stands in for real photo/video assets not yet available */
   .ph-box {
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6rem;
@@ -105,8 +112,8 @@ tailwind.config = {
       <span class="text-bronze text-[10px] md:text-xs tracking-[0.2em]">HADONG</span>
     </a>
     <nav class="hidden md:flex items-center gap-8 text-sm text-ivoryDim">
+      <a href="#trust" class="hover:text-ivory transition-colors">신뢰</a>
       <a href="#space" class="hover:text-ivory transition-colors">공간</a>
-      <a href="#proof" class="hover:text-ivory transition-colors">브랜드 이야기</a>
       <a href="#program" class="hover:text-ivory transition-colors">프로그램</a>
       <a href="#footer" class="hover:text-ivory transition-colors">오시는 길</a>
     </nav>
@@ -117,7 +124,7 @@ tailwind.config = {
   </div>
 </header>
 
-<!-- ============ ① 정면 HERO ============ -->
+<!-- ============ 1. HERO ============ -->
 <section id="hero" class="relative min-h-[100dvh] flex items-end overflow-hidden bg-ink">
   <div class="absolute inset-0 p-3 md:p-5 pt-20 md:pt-24 pb-28">
     <div class="ph-box w-full h-full rounded-sm">
@@ -130,7 +137,7 @@ tailwind.config = {
   <div class="relative z-10 w-full px-6 pb-24 md:pb-28 md:px-16 max-w-5xl">
     <div class="reveal flex items-center gap-3 mb-5">
       <p class="text-bronzeLight text-xs md:text-sm tracking-[0.3em] font-display">OLD GYM — 하동</p>
-      <span class="text-bronze text-[10px] tracking-[0.15em] border border-bronze/40 rounded-full px-2 py-0.5">OPENING SOON</span>
+      <span class="text-bronze text-[10px] tracking-[0.15em] border border-bronze/40 rounded-full px-2 py-0.5">8월 10일 오픈</span>
     </div>
     <h1 class="reveal keep-all font-sans font-semibold text-4xl sm:text-5xl md:text-7xl leading-[1.15] md:leading-[1.12] text-ivory mb-6">
       오래 다닐 수 있는<br>곳을 지었습니다.
@@ -138,24 +145,120 @@ tailwind.config = {
     <p class="reveal font-display text-bronzeLight/90 text-xs md:text-sm tracking-[0.25em]">OLD SCHOOL. NEW STANDARD.</p>
   </div>
 
-  <a href="#manifesto" aria-label="아래로 스크롤" class="absolute bottom-8 right-6 md:right-16 z-10 flex flex-col items-center gap-2 text-ivoryDim/70">
+  <a href="#presale" aria-label="아래로 스크롤" class="absolute bottom-8 right-6 md:right-16 z-10 flex flex-col items-center gap-2 text-ivoryDim/70">
     <span class="text-[10px] tracking-[0.2em] [writing-mode:vertical-rl]">SCROLL</span>
     <iconify-icon icon="solar:alt-arrow-down-linear" width="18" class="bounce-down"></iconify-icon>
   </a>
 </section>
 
-<!-- ============ ② 선언 MANIFESTO ============ -->
-<section id="manifesto" class="bg-charcoal py-28 md:py-40 px-6 md:px-16">
-  <div class="max-w-3xl mx-auto text-center">
-    <p class="reveal keep-all font-sans font-medium text-2xl sm:text-3xl md:text-5xl leading-[1.45] text-ivory">
-      우리는 당신을<br>3개월짜리 회원으로<br>만들지 않습니다.
-    </p>
-    <div class="reveal w-10 h-[2px] bg-bronze mx-auto my-8"></div>
-    <p class="reveal text-ivoryDim/80 text-sm md:text-base tracking-wide">그래서, 서두르지 않습니다.</p>
+<!-- ============ 2. 오픈 일정 + 프리세일 ============ -->
+<section id="presale" class="bg-charcoal py-20 md:py-28 px-6 md:px-16">
+  <div class="max-w-4xl mx-auto text-center">
+    <p class="reveal text-bronze text-xs md:text-sm tracking-[0.25em] mb-4 font-display">PRE-SALE OPEN</p>
+    <h2 class="reveal keep-all font-sans font-semibold text-3xl md:text-5xl text-ivory leading-[1.3] mb-12">8월 10일,<br>문을 엽니다.</h2>
+
+    <div class="reveal grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-4 mb-10">
+      <div class="bg-stone/50 border border-white/5 rounded-sm p-6">
+        <iconify-icon icon="solar:calendar-bold-duotone" width="24" class="text-bronze mb-3"></iconify-icon>
+        <p class="text-ivoryDim/60 text-xs mb-1">오픈일</p>
+        <p class="text-ivory text-lg font-semibold">8월 10일</p>
+      </div>
+      <div class="bg-stone/50 border border-white/5 rounded-sm p-6">
+        <iconify-icon icon="solar:tag-price-bold-duotone" width="24" class="text-bronze mb-3"></iconify-icon>
+        <p class="text-ivoryDim/60 text-xs mb-1">프리세일가</p>
+        <p class="text-ivory text-lg font-semibold">월 2만원대~</p>
+      </div>
+      <div class="bg-stone/50 border border-white/5 rounded-sm p-6">
+        <iconify-icon icon="solar:gift-bold-duotone" width="24" class="text-bronze mb-3"></iconify-icon>
+        <p class="text-ivoryDim/60 text-xs mb-1">지금 등록 시</p>
+        <p class="text-ivory text-lg font-semibold">프리세일 혜택</p>
+      </div>
+    </div>
+
+    <p class="reveal keep-all text-ivoryDim/70 text-sm md:text-base mb-8">정확한 금액과 혜택은 상담을 통해 안내드립니다.</p>
+
+    <div class="reveal flex flex-col sm:flex-row gap-3 justify-center">
+      <a href="tel:055-000-0000" class="btn-pill flex items-center justify-center gap-2 bg-bronze hover:bg-bronzeLight text-ink px-7 py-4 rounded-full text-sm md:text-base font-medium">
+        <iconify-icon icon="solar:phone-bold" width="18"></iconify-icon> 프리세일 상담 신청
+      </a>
+      <a href="#footer" class="btn-pill flex items-center justify-center gap-2 border border-ivory/30 hover:bg-white/10 text-ivory px-7 py-4 rounded-full text-sm md:text-base font-medium">
+        <iconify-icon icon="solar:chat-round-dots-bold" width="18"></iconify-icon> 카카오 상담
+      </a>
+    </div>
   </div>
 </section>
 
-<!-- ============ ③ 시선 SPACE ============ -->
+<!-- ============ 3. 왜 믿을 수 있는가 (TRUST) ============ -->
+<section id="trust" class="bg-ink py-24 md:py-32 px-6 md:px-16">
+  <div class="max-w-4xl mx-auto">
+    <p class="reveal text-bronze text-xs md:text-sm tracking-[0.25em] mb-3 font-display text-center">WHY YOU CAN TRUST US</p>
+    <h2 class="reveal keep-all font-sans font-semibold text-3xl md:text-4xl text-ivory text-center leading-snug mb-3">하동이 처음이 아닙니다.</h2>
+    <p class="reveal keep-all text-ivoryDim/70 text-sm md:text-base text-center mb-12">경남 곳곳에서, 이미 함께하고 있습니다.</p>
+
+    <div class="reveal grid grid-cols-2 md:grid-cols-3 gap-3">
+      <div class="flex items-center gap-3 bg-stone/40 border border-white/5 rounded-sm px-4 py-4">
+        <iconify-icon icon="solar:map-point-bold-duotone" width="20" class="text-bronze flex-shrink-0"></iconify-icon>
+        <span class="keep-all text-ivory text-sm">올드짐 진주평거점</span>
+      </div>
+      <div class="flex items-center gap-3 bg-stone/40 border border-white/5 rounded-sm px-4 py-4">
+        <iconify-icon icon="solar:map-point-bold-duotone" width="20" class="text-bronze flex-shrink-0"></iconify-icon>
+        <span class="keep-all text-ivory text-sm">올드짐 진주하대점</span>
+      </div>
+      <div class="flex items-center gap-3 bg-stone/40 border border-white/5 rounded-sm px-4 py-4">
+        <iconify-icon icon="solar:map-point-bold-duotone" width="20" class="text-bronze flex-shrink-0"></iconify-icon>
+        <span class="keep-all text-ivory text-sm">올드짐 사천점</span>
+      </div>
+      <div class="flex items-center gap-3 bg-stone/40 border border-white/5 rounded-sm px-4 py-4">
+        <iconify-icon icon="solar:map-point-bold-duotone" width="20" class="text-bronze flex-shrink-0"></iconify-icon>
+        <span class="keep-all text-ivory text-sm">올드짐 거제수월점</span>
+      </div>
+      <div class="flex items-center gap-3 bg-stone/40 border border-white/5 rounded-sm px-4 py-4">
+        <iconify-icon icon="solar:map-point-bold-duotone" width="20" class="text-bronze flex-shrink-0"></iconify-icon>
+        <span class="keep-all text-ivory text-sm">올드짐 거제상동점</span>
+      </div>
+      <div class="flex items-center gap-3 bg-stone/40 border border-white/5 rounded-sm px-4 py-4">
+        <iconify-icon icon="solar:map-point-bold-duotone" width="20" class="text-bronze flex-shrink-0"></iconify-icon>
+        <span class="keep-all text-ivory text-sm">올드짐 거제아주점</span>
+      </div>
+    </div>
+
+    <p class="reveal keep-all text-ivoryDim/60 text-xs md:text-sm text-center mt-8">여러 지점을 운영하며 쌓아온 방식 그대로, 하동에도 짓고 있습니다.</p>
+
+    <div class="reveal text-center mt-10">
+      <a href="tel:055-000-0000" class="soft-cta">상담 신청하기 <iconify-icon icon="solar:arrow-right-linear" width="16"></iconify-icon></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 회원 이야기 REVIEWS (오픈 후 채워질 자리) ============ -->
+<section id="reviews" class="bg-charcoal py-24 md:py-32">
+  <div class="px-6 md:px-16 mb-10">
+    <p class="reveal text-bronze text-xs md:text-sm tracking-[0.25em] mb-3 font-display">MEMBER STORIES</p>
+    <h2 class="reveal keep-all font-sans font-semibold text-3xl md:text-4xl text-ivory leading-snug">곧, 이 자리가 채워집니다.</h2>
+  </div>
+  <div class="reveal flex gap-3 overflow-x-auto no-scrollbar px-6 md:px-16 snap-x snap-mandatory">
+    <div class="flex-shrink-0 w-[78vw] md:w-[28vw] h-[32vh] snap-start">
+      <div class="ph-box w-full h-full rounded-sm">
+        <iconify-icon icon="solar:chat-square-like-bold-duotone" width="24"></iconify-icon>
+        <p class="ph-label">회원 후기<span class="ph-sub">오픈 후 삽입 예정</span></p>
+      </div>
+    </div>
+    <div class="flex-shrink-0 w-[78vw] md:w-[28vw] h-[32vh] snap-start">
+      <div class="ph-box w-full h-full rounded-sm">
+        <iconify-icon icon="solar:chat-square-like-bold-duotone" width="24"></iconify-icon>
+        <p class="ph-label">회원 인터뷰<span class="ph-sub">오픈 후 삽입 예정</span></p>
+      </div>
+    </div>
+    <div class="flex-shrink-0 w-[78vw] md:w-[28vw] h-[32vh] snap-start">
+      <div class="ph-box w-full h-full rounded-sm">
+        <iconify-icon icon="solar:chat-square-like-bold-duotone" width="24"></iconify-icon>
+        <p class="ph-label">회원 사진<span class="ph-sub">오픈 후 삽입 예정</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. 공간 소개 SPACE ============ -->
 <section id="space" class="bg-ink">
   <div class="px-6 pt-24 md:pt-32 pb-3 md:px-16">
     <p class="reveal text-bronze text-xs md:text-sm tracking-[0.25em] mb-3 font-display">THE SPACE</p>
@@ -214,52 +317,23 @@ tailwind.config = {
       </div>
     </div>
   </div>
-</section>
 
-<!-- ============ ④ 근거 PHILOSOPHY ============ -->
-<section id="philosophy" class="bg-ink py-24 md:py-36 px-6 md:px-16">
-  <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-20 items-center">
-    <div class="reveal order-2 md:order-1">
-      <p class="text-bronze text-xs md:text-sm tracking-[0.25em] mb-3 font-display">THE PHILOSOPHY</p>
-      <h2 class="keep-all font-sans font-semibold text-3xl md:text-4xl text-ivory leading-snug mb-6">기본을 지키는 이유</h2>
-      <p class="keep-all text-ivoryDim/85 text-base md:text-lg leading-relaxed mb-8">
-        정확한 자세와 꾸준한 반복을 믿습니다.
-      </p>
-      <ul class="space-y-4">
-        <li class="flex items-start gap-3">
-          <iconify-icon icon="solar:target-bold-duotone" class="text-bronze mt-0.5" width="22"></iconify-icon>
-          <span class="keep-all text-ivory text-sm md:text-base">정확한 자세 먼저</span>
-        </li>
-        <li class="flex items-start gap-3">
-          <iconify-icon icon="solar:hand-heart-bold-duotone" class="text-bronze mt-0.5" width="22"></iconify-icon>
-          <span class="keep-all text-ivory text-sm md:text-base">처음이어도 괜찮게</span>
-        </li>
-        <li class="flex items-start gap-3">
-          <iconify-icon icon="solar:hourglass-line-bold-duotone" class="text-bronze mt-0.5" width="22"></iconify-icon>
-          <span class="keep-all text-ivory text-sm md:text-base">무리 없는 페이스</span>
-        </li>
-      </ul>
-    </div>
-    <div class="reveal order-1 md:order-2 h-[46vh] md:h-[60vh]">
-      <div class="ph-box w-full h-full rounded-sm">
-        <iconify-icon icon="solar:camera-bold-duotone" width="28"></iconify-icon>
-        <p class="ph-label keep-all">[트레이닝 코칭 장면]<span class="ph-sub">오픈 후 촬영 예정</span></p>
-      </div>
-    </div>
+  <div class="reveal text-center py-14 md:py-16">
+    <a href="tel:055-000-0000" class="soft-cta">상담 신청하기 <iconify-icon icon="solar:arrow-right-linear" width="16"></iconify-icon></a>
   </div>
 </section>
 
-<!-- ============ ⑤ 브랜드의 증거 (BRAND PROOF) ============ -->
+<!-- ============ 5. 공사 과정 + Before/After + 시공 기록 ============ -->
 <section id="proof" class="bg-charcoal">
 
   <div class="px-6 pt-24 md:pt-32 pb-14 md:px-16 max-w-3xl">
-    <p class="reveal text-bronze text-xs md:text-sm tracking-[0.25em] mb-3 font-display">BRAND PROOF</p>
+    <p class="reveal text-bronze text-xs md:text-sm tracking-[0.25em] mb-3 font-display">UNDER CONSTRUCTION</p>
     <h2 class="reveal keep-all font-sans font-semibold text-3xl md:text-5xl text-ivory leading-snug">공간이 만들어지는<br>과정을 보여드립니다.</h2>
   </div>
 
   <!-- 시공 스토리: 공사 전 → 철거 → 바닥 → 도장 → 조명 → 머신 반입 → 간판 → 완성 → 현재 -->
   <div class="pb-20 md:pb-28">
-    <p class="reveal keep-all text-ivory/60 text-xs md:text-sm mb-4 px-6 md:px-16 tracking-wide">시공의 기록</p>
+    <p class="reveal keep-all text-ivory/60 text-xs md:text-sm mb-4 px-6 md:px-16 tracking-wide">시공의 기록 (Before → After)</p>
     <div class="reveal flex gap-3 md:gap-4 overflow-x-auto no-scrollbar px-6 md:px-16 snap-x snap-mandatory">
       <div class="flex-shrink-0 w-[58vw] md:w-[18vw] h-[40vh] md:h-[44vh] snap-start">
         <div class="ph-box w-full h-full rounded-sm">
@@ -336,10 +410,62 @@ tailwind.config = {
     </div>
   </div>
 
+  <div class="reveal text-center pb-20 md:pb-24">
+    <a href="tel:055-000-0000" class="soft-cta">상담 신청하기 <iconify-icon icon="solar:arrow-right-linear" width="16"></iconify-icon></a>
+  </div>
+</section>
+
+<!-- ============ 6. 브랜드 철학 (MANIFESTO + PHILOSOPHY) ============ -->
+<section id="philosophy" class="bg-ink">
+
+  <!-- 선언 -->
+  <div class="py-24 md:py-32 px-6 md:px-16">
+    <div class="reveal max-w-3xl mx-auto text-center">
+      <p class="keep-all font-sans font-medium text-2xl sm:text-3xl md:text-5xl leading-[1.45] text-ivory">
+        우리는 당신을<br>3개월짜리 회원으로<br>만들지 않습니다.
+      </p>
+      <div class="w-10 h-[2px] bg-bronze mx-auto my-8"></div>
+      <p class="text-ivoryDim/80 text-sm md:text-base tracking-wide">그래서, 서두르지 않습니다.</p>
+    </div>
+  </div>
+
+  <!-- 기본을 지키는 이유 -->
+  <div class="py-8 md:py-16 px-6 md:px-16">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-20 items-center">
+      <div class="reveal order-2 md:order-1">
+        <p class="text-bronze text-xs md:text-sm tracking-[0.25em] mb-3 font-display">THE PHILOSOPHY</p>
+        <h2 class="keep-all font-sans font-semibold text-3xl md:text-4xl text-ivory leading-snug mb-6">기본을 지키는 이유</h2>
+        <p class="keep-all text-ivoryDim/85 text-base md:text-lg leading-relaxed mb-8">
+          정확한 자세와 꾸준한 반복을 믿습니다.
+        </p>
+        <ul class="space-y-4">
+          <li class="flex items-start gap-3">
+            <iconify-icon icon="solar:target-bold-duotone" class="text-bronze mt-0.5" width="22"></iconify-icon>
+            <span class="keep-all text-ivory text-sm md:text-base">정확한 자세 먼저</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <iconify-icon icon="solar:hand-heart-bold-duotone" class="text-bronze mt-0.5" width="22"></iconify-icon>
+            <span class="keep-all text-ivory text-sm md:text-base">처음이어도 괜찮게</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <iconify-icon icon="solar:hourglass-line-bold-duotone" class="text-bronze mt-0.5" width="22"></iconify-icon>
+            <span class="keep-all text-ivory text-sm md:text-base">무리 없는 페이스</span>
+          </li>
+        </ul>
+      </div>
+      <div class="reveal order-1 md:order-2 h-[46vh] md:h-[60vh]">
+        <div class="ph-box w-full h-full rounded-sm">
+          <iconify-icon icon="solar:camera-bold-duotone" width="28"></iconify-icon>
+          <p class="ph-label keep-all">[트레이닝 코칭 장면]<span class="ph-sub">오픈 후 촬영 예정</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- 100년 철학 선언 -->
-  <div class="bg-ink py-24 md:py-32 px-6 md:px-16">
+  <div class="bg-charcoal py-24 md:py-32 px-6 md:px-16">
     <div class="reveal max-w-2xl mx-auto text-center">
-      <p class="text-bronze text-xs md:text-sm tracking-[0.25em] mb-6 font-display">A HUNDRED-YEAR GYM</p>
+      <p class="text-bronze text-xs md:text-sm tracking-[0.25em] mb-6 font-display">A HUNDRED-YEAR GYM · BUILT TO LAST</p>
       <p class="keep-all font-sans font-medium text-2xl md:text-4xl text-ivory leading-[1.5]">
         트렌드는 계절처럼 바뀌지만,<br>좋은 습관은 세대를 넘어 이어집니다.
       </p>
@@ -354,89 +480,36 @@ tailwind.config = {
         화개의 차나무가 백 년을 지키듯,<br>올드짐도 하동에 뿌리내리겠습니다.
       </p>
     </div>
-  </div>
-</section>
 
-<!-- ============ 회원 이야기 REVIEWS (오픈 후 채워질 자리) ============ -->
-<section id="reviews" class="bg-ink py-24 md:py-32">
-  <div class="px-6 md:px-16 mb-10">
-    <p class="reveal text-bronze text-xs md:text-sm tracking-[0.25em] mb-3 font-display">MEMBER STORIES</p>
-    <h2 class="reveal keep-all font-sans font-semibold text-3xl md:text-4xl text-ivory leading-snug">곧, 이 자리가 채워집니다.</h2>
-  </div>
-  <div class="reveal flex gap-3 overflow-x-auto no-scrollbar px-6 md:px-16 snap-x snap-mandatory">
-    <div class="flex-shrink-0 w-[78vw] md:w-[28vw] h-[32vh] snap-start">
-      <div class="ph-box w-full h-full rounded-sm">
-        <iconify-icon icon="solar:chat-square-like-bold-duotone" width="24"></iconify-icon>
-        <p class="ph-label">회원 후기<span class="ph-sub">오픈 후 삽입 예정</span></p>
-      </div>
-    </div>
-    <div class="flex-shrink-0 w-[78vw] md:w-[28vw] h-[32vh] snap-start">
-      <div class="ph-box w-full h-full rounded-sm">
-        <iconify-icon icon="solar:chat-square-like-bold-duotone" width="24"></iconify-icon>
-        <p class="ph-label">회원 인터뷰<span class="ph-sub">오픈 후 삽입 예정</span></p>
-      </div>
-    </div>
-    <div class="flex-shrink-0 w-[78vw] md:w-[28vw] h-[32vh] snap-start">
-      <div class="ph-box w-full h-full rounded-sm">
-        <iconify-icon icon="solar:chat-square-like-bold-duotone" width="24"></iconify-icon>
-        <p class="ph-label">회원 사진<span class="ph-sub">오픈 후 삽입 예정</span></p>
-      </div>
+    <div class="reveal text-center mt-14">
+      <a href="tel:055-000-0000" class="soft-cta">상담 신청하기 <iconify-icon icon="solar:arrow-right-linear" width="16"></iconify-icon></a>
     </div>
   </div>
 </section>
 
-<!-- ============ ⑥ 나의 자리 FOR YOU ============ -->
-<section id="for-you" class="bg-charcoal py-24 md:py-32 px-6 md:px-16">
-  <p class="reveal text-bronze text-xs md:text-sm tracking-[0.25em] mb-3 font-display text-center">WHERE YOU BELONG</p>
-  <h2 class="reveal keep-all font-sans font-semibold text-3xl md:text-4xl text-ivory text-center mb-14 leading-snug">당신의 자리가 있습니다</h2>
-
-  <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-    <div class="reveal bg-stone/60 border border-white/5 rounded-sm p-8 md:p-10 flex flex-col justify-between h-[38vh] md:h-[42vh]">
-      <div>
-        <iconify-icon icon="solar:home-2-bold-duotone" width="30" class="text-bronze mb-5"></iconify-icon>
-        <h3 class="keep-all font-sans font-semibold text-xl md:text-2xl text-ivory mb-3">하동에 사는 당신에게</h3>
-        <p class="keep-all text-ivoryDim/75 text-sm md:text-base leading-relaxed">매일의 루틴이 될 공간입니다.</p>
-      </div>
-      <a href="#invite" class="btn-pill inline-flex items-center gap-2 mt-6 text-ink bg-bronze hover:bg-bronzeLight px-5 py-3 rounded-full text-sm font-medium w-fit">
-        상담 신청하기 <iconify-icon icon="solar:arrow-right-linear" width="16"></iconify-icon>
-      </a>
-    </div>
-
-    <div class="reveal bg-stone/60 border border-white/5 rounded-sm p-8 md:p-10 flex flex-col justify-between h-[38vh] md:h-[42vh]">
-      <div>
-        <iconify-icon icon="solar:suitcase-tag-bold-duotone" width="30" class="text-bronze mb-5"></iconify-icon>
-        <h3 class="keep-all font-sans font-semibold text-xl md:text-2xl text-ivory mb-3">하동을 찾은 당신에게</h3>
-        <p class="keep-all text-ivoryDim/75 text-sm md:text-base leading-relaxed">여행 중에도, 하루만 이용하는 데이패스.</p>
-      </div>
-      <a href="#program" class="btn-pill inline-flex items-center gap-2 mt-6 text-ivory border border-bronze/60 hover:bg-bronze/10 px-5 py-3 rounded-full text-sm font-medium w-fit">
-        데이패스 안내 <iconify-icon icon="solar:arrow-right-linear" width="16"></iconify-icon>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ============ ⑦ 무게 PROGRAM ============ -->
-<section id="program" class="bg-ink py-24 md:py-32 px-6 md:px-16">
+<!-- ============ 7. 프로그램 PROGRAM ============ -->
+<section id="program" class="bg-charcoal py-24 md:py-32 px-6 md:px-16">
   <p class="reveal text-bronze text-xs md:text-sm tracking-[0.25em] mb-3 font-display">PROGRAM</p>
-  <h2 class="reveal keep-all font-sans font-semibold text-3xl md:text-4xl text-ivory mb-14 leading-snug max-w-xl">구성은 단순하게</h2>
+  <h2 class="reveal keep-all font-sans font-semibold text-3xl md:text-4xl text-ivory mb-3 leading-snug max-w-xl">구성은 단순하게</h2>
+  <p class="reveal keep-all text-ivoryDim/60 text-sm mb-14">하동에 사는 분도, 잠시 머무는 분도 — 정회원부터 데이패스까지.</p>
 
   <div class="max-w-5xl grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
-    <div class="reveal md:col-span-2 bg-charcoal border border-white/5 rounded-sm p-8 md:p-12 flex flex-col justify-between min-h-[32vh]">
+    <div class="reveal md:col-span-2 bg-ink border border-white/5 rounded-sm p-8 md:p-12 flex flex-col justify-between min-h-[32vh]">
       <div>
         <iconify-icon icon="solar:dumbbell-large-minimalistic-bold-duotone" width="30" class="text-bronze mb-5"></iconify-icon>
         <h3 class="keep-all font-sans font-semibold text-xl md:text-2xl text-ivory mb-3">프리웨이트 & 헬스 회원권</h3>
         <p class="keep-all text-ivoryDim/75 text-sm md:text-base leading-relaxed">전 시설 자유이용, 기본 코칭 포함.</p>
       </div>
-      <p class="text-ivoryDim/50 text-xs mt-6 tracking-wide">상담을 통해 안내드립니다</p>
+      <p class="text-ivoryDim/50 text-xs mt-6 tracking-wide">프리세일가 월 2만원대~ · 정확한 구성은 상담을 통해 안내드립니다</p>
     </div>
-    <div class="reveal bg-charcoal border border-white/5 rounded-sm p-8 md:p-10 flex flex-col justify-between min-h-[32vh]">
+    <div class="reveal bg-ink border border-white/5 rounded-sm p-8 md:p-10 flex flex-col justify-between min-h-[32vh]">
       <div>
         <iconify-icon icon="solar:medal-ribbons-star-bold-duotone" width="28" class="text-bronze mb-5"></iconify-icon>
         <h3 class="keep-all font-sans font-semibold text-lg md:text-xl text-ivory mb-3">퍼스널 트레이닝</h3>
         <p class="keep-all text-ivoryDim/75 text-sm leading-relaxed">1:1 맞춤 코칭.</p>
       </div>
     </div>
-    <div class="reveal bg-charcoal border border-white/5 rounded-sm p-8 md:p-10 flex flex-col justify-between min-h-[26vh] md:col-span-3">
+    <div class="reveal bg-ink border border-white/5 rounded-sm p-8 md:p-10 flex flex-col justify-between min-h-[26vh] md:col-span-3">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
         <div class="flex items-start gap-4">
           <iconify-icon icon="solar:clock-circle-bold-duotone" width="28" class="text-bronze mt-1"></iconify-icon>
@@ -445,18 +518,27 @@ tailwind.config = {
             <p class="keep-all text-ivoryDim/75 text-sm leading-relaxed">하루 단위로, 부담 없이.</p>
           </div>
         </div>
-        <a href="#invite" class="btn-pill text-center text-ink bg-bronze hover:bg-bronzeLight px-6 py-3 rounded-full text-sm font-medium w-fit whitespace-nowrap">문의하기</a>
+        <a href="tel:055-000-0000" class="btn-pill text-center text-ink bg-bronze hover:bg-bronzeLight px-6 py-3 rounded-full text-sm font-medium w-fit whitespace-nowrap">문의하기</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ ⑧ 마지막 의심 FAQ ============ -->
-<section id="faq" class="bg-charcoal py-24 md:py-32 px-6 md:px-16">
+<!-- ============ 8. FAQ ============ -->
+<section id="faq" class="bg-ink py-24 md:py-32 px-6 md:px-16">
   <p class="reveal text-bronze text-xs md:text-sm tracking-[0.25em] mb-3 font-display">FAQ</p>
   <h2 class="reveal keep-all font-sans font-semibold text-3xl md:text-4xl text-ivory mb-12 leading-snug">궁금한 점이 있으신가요</h2>
 
   <div class="max-w-2xl divide-y divide-white/10 border-y border-white/10">
+    <details class="reveal py-6 group" open>
+      <summary class="flex items-center justify-between gap-4">
+        <span class="keep-all text-ivory text-base md:text-lg">언제, 얼마에 시작할 수 있나요?</span>
+        <iconify-icon icon="solar:add-circle-linear" width="22" class="faq-icon text-bronze flex-shrink-0"></iconify-icon>
+      </summary>
+      <div class="faq-body"><div class="pt-4 keep-all text-ivoryDim/75 text-sm md:text-base leading-relaxed">
+        8월 10일 오픈하며, 프리세일 기간에는 월 2만원대부터 시작합니다. 정확한 금액은 상담 시 안내드립니다.
+      </div></div>
+    </details>
     <details class="reveal py-6 group">
       <summary class="flex items-center justify-between gap-4">
         <span class="keep-all text-ivory text-base md:text-lg">운동을 처음 해봐도 괜찮을까요?</span>
@@ -486,15 +568,6 @@ tailwind.config = {
     </details>
     <details class="reveal py-6 group">
       <summary class="flex items-center justify-between gap-4">
-        <span class="keep-all text-ivory text-base md:text-lg">언제 오픈하나요?</span>
-        <iconify-icon icon="solar:add-circle-linear" width="22" class="faq-icon text-bronze flex-shrink-0"></iconify-icon>
-      </summary>
-      <div class="faq-body"><div class="pt-4 keep-all text-ivoryDim/75 text-sm md:text-base leading-relaxed">
-        현재 공사가 진행 중이며, 오픈 일정은 상담 시 안내해 드립니다.
-      </div></div>
-    </details>
-    <details class="reveal py-6 group">
-      <summary class="flex items-center justify-between gap-4">
         <span class="keep-all text-ivory text-base md:text-lg">여행 중에도 하루만 이용할 수 있나요?</span>
         <iconify-icon icon="solar:add-circle-linear" width="22" class="faq-icon text-bronze flex-shrink-0"></iconify-icon>
       </summary>
@@ -505,12 +578,13 @@ tailwind.config = {
   </div>
 </section>
 
-<!-- ============ ⑨ 초대 FINAL CTA ============ -->
+<!-- ============ 9. 상담 신청 FINAL CTA ============ -->
 <section id="invite" class="relative min-h-[70vh] flex items-center overflow-hidden bg-ink">
   <div class="absolute inset-0" style="background: radial-gradient(60% 60% at 80% 30%, rgba(169,131,90,0.16), transparent 70%);"></div>
   <div class="reveal relative z-10 w-full px-6 md:px-16 py-24 text-center max-w-2xl mx-auto">
-    <h2 class="keep-all font-sans font-semibold text-3xl md:text-5xl text-ivory leading-[1.4] mb-6">편하게<br>둘러보세요.</h2>
-    <p class="keep-all text-ivoryDim/75 text-sm md:text-base mb-10">궁금한 점은 언제든 문의해주세요.</p>
+    <p class="text-bronze text-xs md:text-sm tracking-[0.25em] mb-5 font-display">8월 10일 오픈 · 프리세일 진행 중</p>
+    <h2 class="keep-all font-sans font-semibold text-3xl md:text-5xl text-ivory leading-[1.4] mb-6">지금, 상담 신청하세요.</h2>
+    <p class="keep-all text-ivoryDim/75 text-sm md:text-base mb-10">등록을 서두르지 않으셔도 됩니다. 궁금한 점부터 편하게 물어보세요.</p>
     <div class="flex flex-col sm:flex-row gap-3 justify-center">
       <a href="tel:055-000-0000" class="btn-pill flex items-center justify-center gap-2 bg-bronze hover:bg-bronzeLight text-ink px-7 py-4 rounded-full text-sm md:text-base font-medium">
         <iconify-icon icon="solar:phone-bold" width="18"></iconify-icon> 전화 상담
@@ -522,7 +596,7 @@ tailwind.config = {
   </div>
 </section>
 
-<!-- ============ ⑩ 뿌리 FOOTER ============ -->
+<!-- ============ 뿌리 FOOTER ============ -->
 <footer id="footer" class="bg-charcoal pt-20 pb-32 md:pb-20 px-6 md:px-16">
   <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16">
     <div class="reveal">
@@ -535,8 +609,8 @@ tailwind.config = {
           <span class="keep-all">경남 하동군 하동읍 (상세 주소 안내 예정)</span>
         </li>
         <li class="flex items-start gap-3">
-          <iconify-icon icon="solar:clock-circle-bold-duotone" width="20" class="text-bronze mt-0.5"></iconify-icon>
-          <span>영업시간 오픈 후 확정</span>
+          <iconify-icon icon="solar:calendar-bold-duotone" width="20" class="text-bronze mt-0.5"></iconify-icon>
+          <span>8월 10일 오픈 · 영업시간 오픈 후 확정</span>
         </li>
         <li class="flex items-start gap-3">
           <iconify-icon icon="solar:phone-bold-duotone" width="20" class="text-bronze mt-0.5"></iconify-icon>
@@ -589,7 +663,7 @@ tailwind.config = {
   "@type": "ExerciseGym",
   "name": "올드짐 하동점",
   "alternateName": "OLD GYM HADONG",
-  "description": "하동에서 오픈을 준비 중인 프리미엄 피트니스. 기본을 지키는 트레이닝과 오래 다닐 수 있는 공간을 제공합니다.",
+  "description": "올드짐 하동점, 8월 10일 오픈. 경남 6개 지점(진주평거, 진주하대, 사천, 거제수월, 거제상동, 거제아주)을 운영 중인 올드짐의 새 지점입니다.",
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "하동군",
@@ -607,6 +681,11 @@ tailwind.config = {
   "mainEntity": [
     {
       "@type": "Question",
+      "name": "언제, 얼마에 시작할 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "8월 10일 오픈하며, 프리세일 기간에는 월 2만원대부터 시작합니다. 정확한 금액은 상담 시 안내드립니다." }
+    },
+    {
+      "@type": "Question",
       "name": "운동을 처음 해봐도 괜찮을까요?",
       "acceptedAnswer": { "@type": "Answer", "text": "물론입니다. 기본 오리엔테이션과 자세 코칭을 함께 안내해 드립니다." }
     },
@@ -619,11 +698,6 @@ tailwind.config = {
       "@type": "Question",
       "name": "락커룸과 샤워시설이 있나요?",
       "acceptedAnswer": { "@type": "Answer", "text": "네, 남녀 개별 락커룸과 샤워시설을 갖춥니다." }
-    },
-    {
-      "@type": "Question",
-      "name": "언제 오픈하나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "현재 공사가 진행 중이며, 오픈 일정은 상담 시 안내해 드립니다." }
     },
     {
       "@type": "Question",
